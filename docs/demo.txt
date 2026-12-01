@@ -1,0 +1,129 @@
+Actual installed-wheel demonstration; synthetic input only.
+Temporary input path normalized to .qa/server.log.
+
+$ log-analyzer --version
+1.0.0
+
+$ python -m log_analyzer --help
+usage: log-analyzer [-h] [--version] {analyze} ...
+
+Analyze one explicit structured log file.
+
+positional arguments:
+  {analyze}
+    analyze   Read a regular UTF-8 log file
+
+options:
+  -h, --help  show this help message and exit
+  --version   show program's version number and exit
+
+$ log-analyzer analyze .qa/server.log
+Log analysis
+File totals (before filters)
+  Total lines: 13
+  Valid records: 9
+  Malformed records: 4
+Filters (since inclusive; until exclusive)
+  Level: all
+  Since: unbounded
+  Until: unbounded
+Matched valid records
+  Records: 9
+  DEBUG: 1
+  INFO: 2
+  WARNING: 1
+  ERROR: 4
+  CRITICAL: 1
+  ERROR + CRITICAL: 5
+  Error rate: 55.56%
+  Earliest: 2026-12-01T13:00:00Z
+  Latest: 2026-12-01T13:06:00Z
+Top error and critical messages (up to 5)
+  2 x Request failed
+  1 x Final line
+  1 x Offset boundary
+  1 x Service unavailable
+
+$ log-analyzer analyze .qa/server.log --format json
+{
+  "file": {
+    "total_lines": 13,
+    "valid_records": 9,
+    "malformed_records": 4
+  },
+  "filters": {
+    "level": null,
+    "since": null,
+    "until": null
+  },
+  "matched": {
+    "records": 9,
+    "level_counts": {
+      "DEBUG": 1,
+      "INFO": 2,
+      "WARNING": 1,
+      "ERROR": 4,
+      "CRITICAL": 1
+    },
+    "error_count": 5,
+    "error_rate": 0.5555555555555556,
+    "earliest": "2026-12-01T13:00:00Z",
+    "latest": "2026-12-01T13:06:00Z",
+    "top_errors": [
+      {
+        "message": "Request failed",
+        "count": 2
+      },
+      {
+        "message": "Final line",
+        "count": 1
+      },
+      {
+        "message": "Offset boundary",
+        "count": 1
+      },
+      {
+        "message": "Service unavailable",
+        "count": 1
+      }
+    ]
+  }
+}
+
+$ python -m log_analyzer analyze .qa/server.log --level ERROR --since 2026-12-01T13:02:00Z --until 2026-12-01T13:04:00Z --top 1 --format json
+{
+  "file": {
+    "total_lines": 13,
+    "valid_records": 9,
+    "malformed_records": 4
+  },
+  "filters": {
+    "level": "ERROR",
+    "since": "2026-12-01T13:02:00Z",
+    "until": "2026-12-01T13:04:00Z"
+  },
+  "matched": {
+    "records": 1,
+    "level_counts": {
+      "DEBUG": 0,
+      "INFO": 0,
+      "WARNING": 0,
+      "ERROR": 1,
+      "CRITICAL": 0
+    },
+    "error_count": 1,
+    "error_rate": 1.0,
+    "earliest": "2026-12-01T13:02:00Z",
+    "latest": "2026-12-01T13:02:00Z",
+    "top_errors": [
+      {
+        "message": "Request failed",
+        "count": 1
+      }
+    ]
+  }
+}
+
+PASS: console/module entry points, JSON, combined filters, exact top
+messages, malformed recovery, unchanged source SHA-256 and mtime.
+Runtime dependencies: none.
