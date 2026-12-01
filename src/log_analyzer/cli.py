@@ -68,6 +68,14 @@ def main(argv: list[str] | None = None) -> int:
     renderer = render_json if args.format == "json" else render_text
     try:
         print(renderer(result, filters, args.top), flush=True)
+    except BrokenPipeError as error:
+        # Close the failed pipe so interpreter shutdown does not retry its buffer.
+        try:
+            sys.stdout.close()
+        except OSError:
+            pass
+        print(f"log-analyzer: output failed: {safe_text(str(error))}", file=sys.stderr)
+        return 1
     except (OSError, UnicodeError) as error:
         print(f"log-analyzer: output failed: {safe_text(str(error))}", file=sys.stderr)
         return 1

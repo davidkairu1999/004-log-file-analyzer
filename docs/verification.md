@@ -6,21 +6,21 @@ Local verification used Python 3.12.2 on macOS arm64, inside project-local virtu
 | --- | --- |
 | `ruff check .` | PASS |
 | `ruff format --check .` | PASS |
-| `pytest --cov=log_analyzer --cov-branch --cov-report=term-missing --cov-report=json` | 83 passed, zero skipped |
-| Statement coverage | 221 / 223 = 99.10% |
+| `pytest --cov=log_analyzer --cov-branch --cov-report=term-missing --cov-report=json` | 84 passed, zero skipped |
+| Statement coverage | 222 / 230 = 96.52% |
 | Branch coverage | 60 / 60 = 100.00% |
-| Combined coverage | 281 / 283 = 99.29% |
+| Combined coverage | 282 / 290 = 97.24% |
 | `python -m pip check` | No broken requirements |
 | `python -m build --no-isolation` | Source distribution and wheel built successfully |
 | Clean installed wheel | Both console and module entry points passed outside the source directory |
 | Runtime package metadata | No third-party dependencies |
 | `pip-audit -r requirements-dev.txt --no-deps --disable-pip` | No known vulnerabilities found in the pinned dependency set |
 
-Coverage includes both statements and branches, with no source exclusions. The two uncovered statements are the module entry point, which is exercised in subprocess tests and clean-wheel verification but is not measured by the in-process coverage run. This is not a claim of exhaustive correctness. The dependency audit is a dated advisory snapshot, not a guarantee about future disclosures. Package versions were checked against PyPI metadata; the audit uses the Python Packaging Advisory Database through PyPI.
+Coverage includes both statements and branches, with no source exclusions. The eight uncovered statements are the module entry point and closed-pipe cleanup, which are exercised in subprocess tests but are not measured by the in-process coverage run. Both entry points also pass clean-wheel verification. This is not a claim of exhaustive correctness. The dependency audit is a dated advisory snapshot, not a guarantee about future disclosures. Package versions were checked against PyPI metadata; the audit uses the Python Packaging Advisory Database through PyPI.
 
 ## Behavior exercised
 
-Tests cover all severity levels, strict timestamp shape and calendar validation, invalid offsets, UTC overflow, timezone normalization, malformed/blank/invalid-UTF-8 records, exact byte boundaries with LF/CRLF/EOF, oversized draining, missing final newline, and a 50,000-line generated stream that forbids unbounded reads. They also cover filtered denominators, combined filters, half-open boundaries, out-of-order timestamps, exact messages, deterministic ties, top limits, empty results, JSON/text consistency, terminal controls and output encoding/write/flush failures.
+Tests cover all severity levels, strict timestamp shape and calendar validation, invalid offsets, UTC overflow, timezone normalization, malformed/blank/invalid-UTF-8 records, exact byte boundaries with LF/CRLF/EOF, oversized draining, missing final newline, and a 50,000-line generated stream that forbids unbounded reads. They also cover filtered denominators, combined filters, half-open boundaries, out-of-order timestamps, exact messages, deterministic ties, top limits, empty results, JSON/text consistency, terminal controls and output encoding/write/flush failures and a real subprocess closed pipe.
 
 File tests cover missing files, directories, symlinks including parent components, FIFO rejection, simulated open/read failures, raced inode/type changes, descriptor closure, and preserved input bytes and modification time. Access time is not promised unchanged. CLI tests cover argument errors, status codes, installed console invocation and module execution.
 

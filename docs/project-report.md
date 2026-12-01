@@ -24,8 +24,8 @@ Read-only lstat/open/fstat checks reject symlinks, directories and special files
 
 ## Verification results
 
-- 83 pytest tests passed, zero skips, under Python 3.12.2.
-- 221/223 statements (99.10%); 60/60 branches (100.00%); combined coverage 99.29%.
+- 84 pytest tests passed, zero skips, under Python 3.12.2.
+- 222/230 statements (96.52%); 60/60 branches (100.00%); combined coverage 97.24%.
 - Ruff lint and formatting, dependency consistency, source distribution and wheel builds passed.
 - Clean installed-wheel verification passed for both entry points and confirmed zero runtime dependencies.
 - Pinned development dependencies had no known vulnerabilities in the publication-time pip-audit check.
@@ -52,7 +52,7 @@ See [verification.md](verification.md) for commands, coverage limits and the syn
 
 ## Draft résumé evidence
 
-Built and tested a Python log-analysis CLI with bounded streaming input, regex and UTC timestamp validation, severity/time filtering, deterministic error summaries and JSON reporting; verified 83 automated tests, 99.29% combined statement/branch coverage, and clean-wheel installation with no third-party runtime dependencies.
+Built and tested a Python log-analysis CLI with bounded streaming input, regex and UTC timestamp validation, severity/time filtering, deterministic error summaries and JSON reporting; verified 84 automated tests, 97.24% combined statement/branch coverage, and clean-wheel installation with no third-party runtime dependencies.
 
 This is implementation evidence. Personal mastery and independently completed learning are not claimed.
 

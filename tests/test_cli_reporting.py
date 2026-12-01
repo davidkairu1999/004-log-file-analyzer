@@ -239,3 +239,26 @@ def test_installed_console_and_module_entry_points(tmp_path):
         assert process.returncode == 0, process.stderr
         assert process.stderr == ""
         assert json.loads(process.stdout)["matched"]["error_count"] == 1
+
+
+def test_closed_stdout_pipe_exits_one_without_shutdown_traceback(tmp_path):
+    path = tmp_path / "synthetic.log"
+    # Exceed ordinary pipe capacity so the producer cannot finish before closure.
+    with path.open("w") as source:
+        for index in range(100):
+            source.write(f"2026-12-01T12:00:00Z ERROR {index}: {'x' * 16_384}\n")
+    with subprocess.Popen(
+        [sys.executable, "-m", "log_analyzer", "analyze", str(path), "--top", "100"],
+        cwd=tmp_path,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    ) as process:
+        assert process.stdout is not None
+        process.stdout.close()
+        process.stdout = None
+        _, diagnostic = process.communicate(timeout=10)
+    assert process.returncode == 1, diagnostic
+    assert "output failed" in diagnostic
+    assert "Exception ignored" not in diagnostic
+    assert "Traceback" not in diagnostic
