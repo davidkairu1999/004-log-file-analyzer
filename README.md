@@ -2,7 +2,7 @@
 
 A Python command-line tool that turns explicitly selected application logs into severity counts, time ranges, error rates and frequent-error summaries. Runtime uses the Python standard library only; no network services or telemetry are involved.
 
-Project 004 belongs to the original Project 100 curriculum. Implementation and publication evidence is recorded in [verification](docs/verification.md) and the [project report](docs/project-report.md). Personal documentation review, code walkthrough and the independent change remain pending. This project is not **Completed**.
+**Status: Implemented.** Project 004 belongs to the original Project 100 curriculum. Implementation and publication evidence is recorded in [verification](docs/verification.md) and the [project report](docs/project-report.md). Personal documentation review, code walkthrough and the independent change remain pending. This project is not **Completed**.
 
 ## Install
 
